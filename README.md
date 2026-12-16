@@ -125,6 +125,20 @@ Open the `sudoers` file:\
 Append permission:\
 `<username> ALL=(ALL) ALL`
 
+### `vim`
+## Set .vimrc as default:\
+`export VIMINIT='source $MYVIMRC'`
+`export MYVIMRC='~/.vim/.vimrc'`
+
+## "Cut" (delete line and copy to register):\
+`dd`
+
+## Move cursor to first non-whitespace character in current line in normal mode:\
+`^`
+
+## Insert at end of current line from normal mode (append):\
+`A`
+
 ## PDF Conversion
 PDF to JPEG:\
 `pdftoppm -jpeg -r 300 <input.pdf> <output>`
@@ -159,6 +173,9 @@ Download M4A in the highest quality:\
 
 Download MP4 in highest quality:\
 `yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/m4a' <url>`
+
+Download a specific period of a video:\
+`yt-dlp https://www.youtube.com/watch?v=Hik6OY-nk4c --downloader ffmpeg --downloader-args "ffmpeg_i:-ss 3742 -to 3753.5"` 
 
 ## Initramfs
 
@@ -240,7 +257,24 @@ Execute:\
 
 ## AirMessage
 To prevent Mac from sleeping when the lid is closed and connected to AC power:\
+- Grant AirMessage all possible Privacy & Security permissions
+- Disable auto-lock
 `caffeinate -s`
+
+## STM32 Command Line
+1. Connect STM32 via USB. Run `st-info --probe`
+
+## Create hardlink
+`ln <src-file> <dest-file>`
+
+## Create recursive hardlinks (for symlinking directories)
+`cp -lR <src-dir> <dest-dir`
 
 # General notes
 "Most modern computers have at least two modes: privileged mode and user mode. In privileged mode, a program can see the actual addresses of all the memory in the system (unless there's a hypervisor, but that's another topic). In user mode, a program uses different addresses to refer to memory. The OS tells the MMU how to translate the addresses, so then the MMU can translate every memory address that the user program works with into actual memory addresses." - Unknown
+
+Terminals feature full-duplex transmission. Data can be sent while it is being received (Ex: Typing during a `yay` update on Arch Linux)
+
+Compiling is calculating (or guessing) how many addresses are required for each code snippet. Whether a compiler is good or bad is based on exactly two things: how often it must guess (optimization) and how fast it is. Interpretors have the same stated goal but differs in how it handles errors.
+
+One can't naively compile Linux code on Windows because operating systems have different ideas of which registers have which values and when.
