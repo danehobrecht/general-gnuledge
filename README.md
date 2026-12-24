@@ -168,6 +168,9 @@ Enable printer:\
 `cupsenable <printer_name>`
 
 ## yt-dlp (youtube-dl)
+Download MP3 in the highest quality:\
+`yt-dlp -x --audio-format mp3 --audio-quality 0 <url>`
+
 Download M4A in the highest quality:\
 `yt-dlp -f 'bestaudio[ext=m4a]/m4a' <url>`
 
